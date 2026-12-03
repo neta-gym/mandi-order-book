@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mandi Order Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Order book for Azadpur, India's largest fruit and vegetable market: inflow, price levels, supply depth and origin corridors for 20 commodities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Sometype+Mono:wght@400;600&family=DotGothic16&display=swap">
+<link rel="stylesheet" href="assets/terminal.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="#board"><span class="press">Mandi Order Book</span></a>
+    <span class="venue">Azadpur APMC · Delhi</span>
+    <nav class="nav" aria-label="Main">
+      <a href="#board" data-r="board">Board</a>
+      <a href="#flows" data-r="flows">Flows</a>
+      <a href="#method" data-r="method">Method</a>
+      <a href="https://neta-gym.github.io/mandi-atlas/" target="_blank" rel="noopener">Atlas</a>
+    </nav>
+    <span class="clock" id="clock"></span>
+  </div>
+  <div class="tick" id="tick" aria-label="Ticker"></div>
+</header>
+<main id="app"><p class="wait">Loading book</p></main>
+<footer class="foot"><span>Mandi Order Book · estimates marked est · not trading advice</span><span id="fresh"></span></footer>
+<script src="assets/terminal.js"></script>
+</body>
+</html>

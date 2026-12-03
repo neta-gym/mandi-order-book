@@ -1,0 +1,1625 @@
+{
+ "status": "estimate-v0",
+ "note": "Estimated share of Azadpur arrivals by origin state and month. Each row: origin state, typical source area, months active, relative weight (1–6); shares are the weights of active rows, normalised.",
+ "distance_km": {
+  "Haryana": 60,
+  "Delhi": 0,
+  "Uttar Pradesh": 200,
+  "Rajasthan": 250,
+  "Punjab": 350,
+  "Himachal Pradesh": 330,
+  "Uttarakhand": 260,
+  "Jammu & Kashmir": 850,
+  "Madhya Pradesh": 800,
+  "Gujarat": 1050,
+  "Maharashtra": 1350,
+  "Karnataka": 2100,
+  "Andhra Pradesh": 1900,
+  "Telangana": 1550,
+  "Tamil Nadu": 2300,
+  "Kerala": 2700,
+  "Bihar": 1000,
+  "Assam": 1900,
+  "Imported": null
+ },
+ "commodities": {
+  "onion": [
+   [
+    "Maharashtra",
+    "Nashik, Ahilyanagar, Pune",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    5
+   ],
+   [
+    "Madhya Pradesh",
+    "Indore, Shajapur, Dewas",
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    4
+   ],
+   [
+    "Rajasthan",
+    "Alwar (kharif)",
+    [
+     11,
+     12,
+     1
+    ],
+    3
+   ],
+   [
+    "Rajasthan",
+    "Sikar, Jodhpur (rabi)",
+    [
+     4,
+     5,
+     6
+    ],
+    2
+   ],
+   [
+    "Gujarat",
+    "Bhavnagar, Mahuva",
+    [
+     2,
+     3,
+     4
+    ],
+    2
+   ],
+   [
+    "Karnataka",
+    "Chitradurga, Davanagere",
+    [
+     9,
+     10,
+     11
+    ],
+    2
+   ],
+   [
+    "Haryana",
+    "local",
+    [
+     4,
+     5,
+     6
+    ],
+    1
+   ]
+  ],
+  "tomato": [
+   [
+    "Himachal Pradesh",
+    "Solan, Sirmaur",
+    [
+     6,
+     7,
+     8,
+     9
+    ],
+    5
+   ],
+   [
+    "Uttarakhand",
+    "Dehradun, Nainital",
+    [
+     7,
+     8,
+     9
+    ],
+    2
+   ],
+   [
+    "Karnataka",
+    "Kolar, Chikkaballapur",
+    [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    4
+   ],
+   [
+    "Karnataka",
+    "Kolar",
+    [
+     1,
+     2
+    ],
+    2
+   ],
+   [
+    "Maharashtra",
+    "Narayangaon, Nashik",
+    [
+     9,
+     10,
+     11,
+     12
+    ],
+    3
+   ],
+   [
+    "Maharashtra",
+    "Nashik",
+    [
+     1,
+     2,
+     3
+    ],
+    2
+   ],
+   [
+    "Madhya Pradesh",
+    "Shivpuri, Jhabua",
+    [
+     12,
+     1,
+     2,
+     3
+    ],
+    4
+   ],
+   [
+    "Rajasthan",
+    "Jaipur, Sikar",
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    2
+   ],
+   [
+    "Haryana",
+    "local",
+    [
+     3,
+     4,
+     5,
+     6,
+     11,
+     12
+    ],
+    3
+   ],
+   [
+    "Uttar Pradesh",
+    "western UP",
+    [
+     3,
+     4,
+     5,
+     6
+    ],
+    2
+   ],
+   [
+    "Andhra Pradesh",
+    "Madanapalle",
+    [
+     4,
+     5,
+     6
+    ],
+    2
+   ]
+  ],
+  "potato": [
+   [
+    "Uttar Pradesh",
+    "Agra, Farrukhabad, Kannauj (cold store Apr–Nov, fresh Jan–Mar)",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    6
+   ],
+   [
+    "Punjab",
+    "Jalandhar, Hoshiarpur",
+    [
+     12,
+     1,
+     2
+    ],
+    3
+   ],
+   [
+    "Punjab",
+    "cold store",
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    1
+   ],
+   [
+    "Madhya Pradesh",
+    "Indore, Gwalior",
+    [
+     1,
+     2,
+     3
+    ],
+    1
+   ],
+   [
+    "Haryana",
+    "local",
+    [
+     1,
+     2,
+     3
+    ],
+    1
+   ],
+   [
+    "Himachal Pradesh",
+    "Shimla, Lahaul",
+    [
+     7,
+     8,
+     9
+    ],
+    1
+   ]
+  ],
+  "brinjal": [
+   [
+    "Haryana",
+    "Sonipat, Panipat",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    4
+   ],
+   [
+    "Uttar Pradesh",
+    "western UP",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    3
+   ],
+   [
+    "Delhi",
+    "Delhi villages",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    1
+   ],
+   [
+    "Punjab",
+    "Ludhiana",
+    [
+     3,
+     4,
+     5,
+     6
+    ],
+    1
+   ],
+   [
+    "Rajasthan",
+    "Alwar",
+    [
+     10,
+     11,
+     12,
+     1
+    ],
+    1
+   ]
+  ],
+  "cauliflower": [
+   [
+    "Haryana",
+    "Sonipat, Panipat, Karnal",
+    [
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    5
+   ],
+   [
+    "Uttar Pradesh",
+    "western UP",
+    [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    3
+   ],
+   [
+    "Punjab",
+    "Ludhiana, Jalandhar",
+    [
+     11,
+     12,
+     1,
+     2
+    ],
+    2
+   ],
+   [
+    "Himachal Pradesh",
+    "Kullu, Shimla, Solan",
+    [
+     6,
+     7,
+     8,
+     9
+    ],
+    5
+   ],
+   [
+    "Uttarakhand",
+    "Dehradun",
+    [
+     7,
+     8,
+     9
+    ],
+    1
+   ],
+   [
+    "Delhi",
+    "Delhi villages",
+    [
+     10,
+     11,
+     12,
+     1,
+     2
+    ],
+    1
+   ]
+  ],
+  "green-chilli": [
+   [
+    "Haryana",
+    "local",
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    3
+   ],
+   [
+    "Uttar Pradesh",
+    "western UP",
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    2
+   ],
+   [
+    "Madhya Pradesh",
+    "Khargone, Dhar (Nimar)",
+    [
+     10,
+     11,
+     12,
+     1,
+     2
+    ],
+    3
+   ],
+   [
+    "Maharashtra",
+    "Nandurbar",
+    [
+     10,
+     11,
+     12,
+     1
+    ],
+    2
+   ],
+   [
+    "Karnataka",
+    "Belagavi, Haveri",
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    2
+   ],
+   [
+    "Rajasthan",
+    "Jaipur",
+    [
+     11,
+     12,
+     1,
+     2
+    ],
+    1
+   ],
+   [
+    "Gujarat",
+    "Rajkot",
+    [
+     12,
+     1,
+     2,
+     3
+    ],
+    1
+   ],
+   [
+    "Himachal Pradesh",
+    "Solan",
+    [
+     7,
+     8,
+     9
+    ],
+    1
+   ],
+   [
+    "Andhra Pradesh",
+    "Guntur",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    1
+   ]
+  ],
+  "banana": [
+   [
+    "Maharashtra",
+    "Jalgaon, Raver",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    5
+   ],
+   [
+    "Madhya Pradesh",
+    "Burhanpur",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    3
+   ],
+   [
+    "Gujarat",
+    "Narmada, Bharuch, Anand",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    3
+   ],
+   [
+    "Uttar Pradesh",
+    "Kushinagar, Lakhimpur",
+    [
+     8,
+     9,
+     10,
+     11,
+     12,
+     1,
+     2
+    ],
+    2
+   ],
+   [
+    "Andhra Pradesh",
+    "Anantapur, Kadapa",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    1
+   ]
+  ],
+  "mango": [
+   [
+    "Maharashtra",
+    "Ratnagiri, Devgad (Alphonso)",
+    [
+     3,
+     4,
+     5
+    ],
+    1
+   ],
+   [
+    "Gujarat",
+    "Gir, Valsad (Kesar)",
+    [
+     4,
+     5,
+     6
+    ],
+    1
+   ],
+   [
+    "Andhra Pradesh",
+    "Krishna, Chittoor (Banganapalli, Totapuri)",
+    [
+     4,
+     5,
+     6
+    ],
+    4
+   ],
+   [
+    "Telangana",
+    "Jagtial, Khammam",
+    [
+     4,
+     5,
+     6
+    ],
+    2
+   ],
+   [
+    "Karnataka",
+    "Kolar",
+    [
+     4,
+     5,
+     6
+    ],
+    1
+   ],
+   [
+    "Uttar Pradesh",
+    "Malihabad, Saharanpur, Amroha (Dasheri, Langra, Chausa)",
+    [
+     6,
+     7,
+     8
+    ],
+    5
+   ],
+   [
+    "Bihar",
+    "Bhagalpur, Darbhanga",
+    [
+     6,
+     7
+    ],
+    1
+   ]
+  ],
+  "apple": [
+   [
+    "Jammu & Kashmir",
+    "Shopian, Sopore, Baramulla (fresh and CA)",
+    [
+     8,
+     9,
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    6
+   ],
+   [
+    "Himachal Pradesh",
+    "Shimla, Kinnaur, Kullu",
+    [
+     7,
+     8,
+     9,
+     10
+    ],
+    4
+   ],
+   [
+    "Himachal Pradesh",
+    "CA stores",
+    [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    1
+   ],
+   [
+    "Uttarakhand",
+    "Uttarkashi",
+    [
+     8,
+     9
+    ],
+    1
+   ],
+   [
+    "Imported",
+    "Iran, Turkey, Afghanistan, USA, Chile, NZ",
+    [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    4
+   ]
+  ],
+  "grapes": [
+   [
+    "Maharashtra",
+    "Nashik, Sangli, Solapur",
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    6
+   ],
+   [
+    "Maharashtra",
+    "early Nashik",
+    [
+     12
+    ],
+    2
+   ],
+   [
+    "Karnataka",
+    "Vijayapura, Bagalkot",
+    [
+     2,
+     3,
+     4
+    ],
+    2
+   ],
+   [
+    "Punjab",
+    "Perlette, Beauty Seedless",
+    [
+     6
+    ],
+    1
+   ],
+   [
+    "Imported",
+    "Chile, Australia, USA, China",
+    [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    2
+   ]
+  ],
+  "garlic": [
+   [
+    "Madhya Pradesh",
+    "Mandsaur, Neemuch, Ratlam",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    6
+   ],
+   [
+    "Rajasthan",
+    "Kota, Baran, Jhalawar",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    3
+   ],
+   [
+    "Uttar Pradesh",
+    "Barabanki, Etawah",
+    [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    1
+   ],
+   [
+    "Gujarat",
+    "Jamnagar, Rajkot",
+    [
+     3,
+     4,
+     5,
+     6
+    ],
+    1
+   ],
+   [
+    "Himachal Pradesh",
+    "hill garlic",
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    1
+   ]
+  ],
+  "ginger": [
+   [
+    "Karnataka",
+    "Shivamogga, Hassan",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    4
+   ],
+   [
+    "Assam",
+    "Karbi Anglong, Meghalaya hills",
+    [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    2
+   ],
+   [
+    "Madhya Pradesh",
+    "Chhindwara",
+    [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    1
+   ],
+   [
+    "Maharashtra",
+    "Aurangabad, Jalna",
+    [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    1
+   ],
+   [
+    "Kerala",
+    "Wayanad",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    1
+   ]
+  ],
+  "cabbage": [
+   [
+    "Haryana",
+    "Sonipat, Panipat",
+    [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    4
+   ],
+   [
+    "Uttar Pradesh",
+    "western UP",
+    [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    3
+   ],
+   [
+    "Punjab",
+    "Ludhiana",
+    [
+     12,
+     1,
+     2,
+     3
+    ],
+    1
+   ],
+   [
+    "Himachal Pradesh",
+    "Shimla, Solan, Kullu",
+    [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    4
+   ],
+   [
+    "Karnataka",
+    "Belagavi, Kolar",
+    [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    2
+   ],
+   [
+    "Uttarakhand",
+    "Dehradun",
+    [
+     7,
+     8,
+     9
+    ],
+    1
+   ],
+   [
+    "Delhi",
+    "Delhi villages",
+    [
+     11,
+     12,
+     1,
+     2
+    ],
+    1
+   ]
+  ],
+  "okra": [
+   [
+    "Haryana",
+    "Sonipat, Panipat",
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    5
+   ],
+   [
+    "Uttar Pradesh",
+    "western UP",
+    [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    3
+   ],
+   [
+    "Gujarat",
+    "Anand, Vadodara",
+    [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    3
+   ],
+   [
+    "Maharashtra",
+    "Nashik, Pune",
+    [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    1
+   ],
+   [
+    "Rajasthan",
+    "Alwar",
+    [
+     3,
+     4,
+     5,
+     6
+    ],
+    1
+   ],
+   [
+    "Karnataka",
+    "Belagavi",
+    [
+     12,
+     1,
+     2
+    ],
+    1
+   ]
+  ],
+  "green-peas": [
+   [
+    "Himachal Pradesh",
+    "Shimla, Kinnaur, Lahaul",
+    [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    5
+   ],
+   [
+    "Uttarakhand",
+    "Uttarkashi, Dehradun",
+    [
+     6,
+     7,
+     8,
+     9
+    ],
+    1
+   ],
+   [
+    "Jammu & Kashmir",
+    "hills",
+    [
+     7,
+     8,
+     9
+    ],
+    1
+   ],
+   [
+    "Punjab",
+    "Jalandhar, Kapurthala (early)",
+    [
+     11,
+     12,
+     1
+    ],
+    4
+   ],
+   [
+    "Madhya Pradesh",
+    "Jabalpur",
+    [
+     11,
+     12,
+     1,
+     2
+    ],
+    3
+   ],
+   [
+    "Uttar Pradesh",
+    "Barabanki, Lucknow, Jhansi",
+    [
+     12,
+     1,
+     2,
+     3
+    ],
+    4
+   ],
+   [
+    "Haryana",
+    "local",
+    [
+     12,
+     1,
+     2
+    ],
+    1
+   ]
+  ],
+  "capsicum": [
+   [
+    "Himachal Pradesh",
+    "Solan, Sirmaur",
+    [
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    5
+   ],
+   [
+    "Karnataka",
+    "Chikkaballapur, Kolar",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    3
+   ],
+   [
+    "Haryana",
+    "Sonipat, Karnal (incl. polyhouse)",
+    [
+     11,
+     12,
+     1,
+     2,
+     3,
+     4
+    ],
+    2
+   ],
+   [
+    "Madhya Pradesh",
+    "Sehore, Dhar",
+    [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    1
+   ],
+   [
+    "Punjab",
+    "Mansa",
+    [
+     2,
+     3,
+     4,
+     5
+    ],
+    1
+   ],
+   [
+    "Uttarakhand",
+    "Nainital",
+    [
+     7,
+     8,
+     9
+    ],
+    1
+   ]
+  ],
+  "pomegranate": [
+   [
+    "Maharashtra",
+    "Solapur, Nashik, Sangli",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    6
+   ],
+   [
+    "Karnataka",
+    "Bagalkot, Vijayapura",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    2
+   ],
+   [
+    "Gujarat",
+    "Kutch, Banaskantha",
+    [
+     6,
+     7,
+     8,
+     9
+    ],
+    2
+   ],
+   [
+    "Rajasthan",
+    "Barmer, Jalore",
+    [
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    1
+   ]
+  ],
+  "orange": [
+   [
+    "Maharashtra",
+    "Nagpur, Amravati",
+    [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    4
+   ],
+   [
+    "Madhya Pradesh",
+    "Agar, Shajapur, Chhindwara",
+    [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    3
+   ],
+   [
+    "Rajasthan",
+    "Jhalawar (Nagpur type), Sri Ganganagar (kinnow)",
+    [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    3
+   ],
+   [
+    "Punjab",
+    "Abohar, Fazilka (kinnow)",
+    [
+     12,
+     1,
+     2,
+     3
+    ],
+    5
+   ],
+   [
+    "Haryana",
+    "Sirsa (kinnow)",
+    [
+     12,
+     1,
+     2
+    ],
+    1
+   ],
+   [
+    "Imported",
+    "Egypt, South Africa, USA (Valencia, navel)",
+    [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    3
+   ]
+  ],
+  "papaya": [
+   [
+    "Gujarat",
+    "Anand, Vadodara",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    4
+   ],
+   [
+    "Andhra Pradesh",
+    "Kadapa, Anantapur",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    3
+   ],
+   [
+    "Madhya Pradesh",
+    "Barwani, Khargone",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    2
+   ],
+   [
+    "Maharashtra",
+    "Jalgaon",
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    1
+   ],
+   [
+    "Uttar Pradesh",
+    "local",
+    [
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    1
+   ]
+  ],
+  "guava": [
+   [
+    "Uttar Pradesh",
+    "Prayagraj, Kaushambi (winter crop)",
+    [
+     10,
+     11,
+     12,
+     1,
+     2
+    ],
+    4
+   ],
+   [
+    "Uttar Pradesh",
+    "rainy crop",
+    [
+     7,
+     8,
+     9
+    ],
+    2
+   ],
+   [
+    "Madhya Pradesh",
+    "Gwalior",
+    [
+     10,
+     11,
+     12,
+     1,
+     2
+    ],
+    3
+   ],
+   [
+    "Rajasthan",
+    "Sawai Madhopur",
+    [
+     11,
+     12,
+     1,
+     2
+    ],
+    2
+   ],
+   [
+    "Haryana",
+    "Hisar, Jind",
+    [
+     7,
+     8,
+     9
+    ],
+    1
+   ],
+   [
+    "Punjab",
+    "Patiala",
+    [
+     7,
+     8,
+     9
+    ],
+    1
+   ],
+   [
+    "Maharashtra",
+    "Ahilyanagar, Pune",
+    [
+     3,
+     4,
+     6,
+     7,
+     8
+    ],
+    1
+   ]
+  ]
+ }
+}
