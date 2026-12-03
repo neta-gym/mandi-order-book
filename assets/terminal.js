@@ -24,7 +24,7 @@
     document.querySelectorAll(".nav a[data-r]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.r === r || (r !== "flows" && r !== "method" && a.dataset.r === "board")));
     document.getElementById("tick").innerHTML = S.board.rows.map((x) => {
       const c = nextChg(x);
-      return `<a href="#${x.slug}"><b>${esc(SYM(x.name))}</b><span class="num">${x.now.price_med ? "₹" + inr(kg(x.now.price_med), 1) : "—"}</span><span class="num ${c != null && c < -10 ? "w" : "m"}">${c != null ? "inflow " + sgn(c) : "off season"}</span></a>`;
+      return `<a href="#${x.slug}"><b>${esc(SYM(x.name))}</b><span class="num">${x.price_level && x.price_level.azadpur_now_rs_qtl ? (x.price_level.basis === "official" ? "₹" : "~₹") + inr(kg(x.price_level.azadpur_now_rs_qtl), 1) : "—"}</span><span class="num ${c != null && c < -10 ? "w" : "m"}">${c != null ? "inflow " + sgn(c) : "off season"}</span></a>`;
     }).join("");
     document.getElementById("clock").textContent = `${MON[NOW_M].toUpperCase()} SESSION · BUILT ${fmtDate(S.board.built)}`;
   }
@@ -131,7 +131,7 @@
       const c = nextChg(r), isLock = lockRow && r.slug === lockRow.slug;
       return `<tr class="pick ${r.slug === S.sel ? "sel" : ""}" data-s="${r.slug}">
         <td><span class="sym">${esc(SYM(r.name))}</span><span class="loc">${esc(r.local)}</span></td>
-        <td class="r num">${r.now.price_med ? inr(kg(r.now.price_med), 1) : "—"}</td>
+        <td class="r num">${r.price_level && r.price_level.azadpur_now_rs_qtl ? (r.price_level.basis === "official" ? "" : "~") + inr(kg(r.price_level.azadpur_now_rs_qtl), 1) : "—"}</td>
         <td class="r num" style="white-space:nowrap">${band(r.now)}</td>
         <td class="r num">${r.now.arr_per_day != null ? inr(r.now.arr_per_day) : "—"}</td>
         <td class="r num ${isLock ? "st-lock" : c != null && c <= -10 ? "st-warn" : ""}">${c != null ? sgn(c) : "—"}</td>
@@ -145,18 +145,19 @@
     const lc = lockRow ? nextChg(lockRow) : null;
     app.innerHTML = `
       <section>
+        <p class="asof">AS OF · Azadpur arrivals and prices to ${fmtDate(B.azadpur_daily_to || B.history_to)} (Agmarknet) · official wholesale ${fmtDate(B.doca_date)} · origins estimated</p>
         <div class="lockline">${lockRow ? `<span class="cap">LOCK · ${esc(SYM(lockRow.name))} · INFLOW ${sgn(lc)} INTO ${MON[(NOW_M + 1) % 12].toUpperCase()} · ${inr(lockRow.now.arr_per_day)}→${inr(lockRow.next.arr_per_day)} T/D</span>` : ""}
           <span class="note">Largest expected change in Azadpur supply over the next month.</span></div>
         <div class="term">
           <div class="pane">
-            <h3>Watchlist</h3><p class="sub">Select a row to see where it comes from and its order ladder. ${MON[NOW_M]} norms · ₹/kg · t/day <span class="est">EST</span></p>
+            <h3>Watchlist</h3><p class="sub">Select a row to see where it comes from and its order ladder. Level ₹/kg: official today for onion, tomato, potato; ~ = indicative. Band and inflow: ${MON[NOW_M]} norms.</p>
             <div class="tw ${lockRow ? "" : ""}"><table><thead><tr><th>Sym</th><th class="r">Level</th><th class="r">Band</th><th class="r">Inflow</th><th class="r">Next</th><th>State</th></tr></thead><tbody>${watch}</tbody></table></div>
           </div>
           <div class="pane" id="ladderpane">
             <div class="selhead"><h3>${esc(SYM(sel.name))}</h3><a class="go" href="#${sel.slug}">Open ${esc(SYM(sel.name))} book</a></div>
             <h4 class="mini">Coming from</h4>
             ${originsBlock(sel, true)}
-            <h4 class="mini" style="margin-top:18px">Order ladder</h4><p class="sub">Supply depth at price · level ₹${inr(kg(sel.price_level.azadpur_now_rs_qtl), 1)} <span class="est">EST</span></p>
+            <h4 class="mini" style="margin-top:18px">Order ladder</h4><p class="sub">Supply depth at price · level ₹${inr(kg(sel.price_level.azadpur_now_rs_qtl), 1)} <span class="est">${sel.price_level.basis === "official" ? "OFFICIAL" : "INDICATIVE"}</span></p>
             ${ladder(sel, false)}
             ${depthChart(sel)}
           </div>
@@ -194,7 +195,8 @@
     app.innerHTML = `
       <section class="head"><h1>${esc(SYM(b.name))}</h1><span class="local">${esc(b.local)} · ${esc(b.group)}</span></section>
       <div class="figs">
-        <div class="fig"><div class="lbl">Level <span class="est">EST</span></div><div class="v num">${pl.azadpur_now_rs_qtl ? "₹" + inr(kg(pl.azadpur_now_rs_qtl), 1) : "—"}</div><div class="d">per kg wholesale</div></div>
+        <div class="fig"><div class="lbl">Level · ${pl.basis === "official" ? "official " + fmtDate(pl.as_of) : "indicative"}</div><div class="v num">${pl.azadpur_now_rs_qtl ? (pl.basis === "official" ? "₹" : "~₹") + inr(kg(pl.azadpur_now_rs_qtl), 1) : "—"}</div><div class="d">${esc(pl.how || "")}</div></div>
+        <div class="fig"><div class="lbl">Last Azadpur price</div><div class="v num">${pl.last_azadpur ? "₹" + inr(kg(pl.last_azadpur.rs_qtl), 1) : "—"}</div><div class="d">${pl.last_azadpur ? "modal, " + mName(pl.last_azadpur.t) + " (Agmarknet)" : ""}</div></div>
         <div class="fig"><div class="lbl">Band · ${n.month}</div><div class="v num">${band(n)}</div><div class="d">p25–p75, ₹/kg</div></div>
         <div class="fig"><div class="lbl">POC</div><div class="v num">${z ? "₹" + inr(kg(z.poc), 1) : "—"}</div><div class="d">${z ? `value ₹${inr(kg(z.val), 1)}–${inr(kg(z.vah), 1)}` : ""}</div></div>
         <div class="fig"><div class="lbl">Inflow · ${n.month}</div><div class="v num">${n.arr_per_day != null ? inr(n.arr_per_day) + " t/d" : "—"}</div><div class="d">index ${n.inflow_index ?? "—"}</div></div>
@@ -207,7 +209,7 @@
         <div style="max-width:900px">${originsBlock(b, false)}</div>
         <p class="note" style="margin-top:8px"><a href="#corridors" data-jump="corridors">See every month ↓</a></p></section>
       <section class="sec term" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-        <div class="pane"><h3>Order ladder</h3><div class="lockline"><span class="cap">LOCK · LEVEL ₹${inr(kg(pl.azadpur_now_rs_qtl), 1)}/KG · EST</span><span class="note">national to ${pl.national_to ? mName(pl.national_to) : "—"} × Azadpur premium ${pl.azadpur_premium ?? "—"}</span></div>
+        <div class="pane"><h3>Order ladder</h3><div class="lockline"><span class="cap">LOCK · LEVEL ₹${inr(kg(pl.azadpur_now_rs_qtl), 1)}/KG · ${pl.basis === "official" ? "OFFICIAL " + fmtDate(pl.as_of) : "INDICATIVE"}</span></div>
           ${ladder(b, true)}</div>
         <div class="pane"><h3>Depth</h3><p class="sub">Cumulative volume outward from the level</p>${depthChart(b)}
           <h3 style="margin-top:22px">Month book</h3>
@@ -248,10 +250,10 @@
   function viewMethod() {
     app.innerHTML = `<section><div class="sec-h"><h2>Method</h2></div>
       <div class="tw"><table><thead><tr><th>Field</th><th>Definition</th></tr></thead><tbody>
-        <tr><td>Inflow</td><td>Median monthly arrivals at Azadpur for the calendar month over the last 8 years of data, per day. Sources: NHB market information (Delhi), Agmarknet via CEDA (North Delhi district).</td></tr>
+        <tr><td>Inflow</td><td>Median monthly arrivals at Azadpur for the calendar month over the last 8 years of data, per day. Sources: NHB market information (Delhi), Agmarknet via CEDA and the India Data Portal (Azadpur APMC).</td></tr>
         <tr><td>Index</td><td>Month's inflow ÷ the item's average month × 100.</td></tr>
-        <tr><td>Level</td><td>Latest 12 months of the all-India mandi modal price, moved forward by the long-run trend, × Azadpur's median premium over the national price. Estimate.</td></tr>
-        <tr><td>Band</td><td>25th–75th percentile of Azadpur wholesale prices for the month, each year expressed relative to its own average and scaled to today's level.</td></tr>
+        <tr><td>Level</td><td>Onion, tomato, potato: today's official all-India average wholesale price (Department of Consumer Affairs). Other items: the last Azadpur modal price, carried forward to this month by its seasonal pattern and trend; marked ~ as indicative.</td></tr>
+        <tr><td>Band</td><td>25th–75th percentile of Azadpur wholesale prices for the month, each expressed relative to its rolling 12-month average and scaled to this year's level.</td></tr>
         <tr><td>Depth, POC, VAL–VAH</td><td>Volume at price: monthly arrivals summed into 12 price levels. POC is the heaviest level; VAL–VAH is the smallest range around it holding 70% of volume.</td></tr>
         <tr><td>Next</td><td>Change in inflow norm from this month to next.</td></tr>
         <tr><td>State</td><td>Building / thinning: next-month inflow ±10% vs this month. Peak / lean: index above 115 / below 85.</td></tr>
@@ -278,7 +280,7 @@
   }
   (async function init() {
     try { S.board = await j("data/book/_board.json"); } catch (e) { app.innerHTML = '<p class="st-fail">Could not load the book.</p>'; return; }
-    document.getElementById("fresh").textContent = `Built ${fmtDate(S.board.built)} · national prices ${fmtDate(S.board.doca_date)}`;
+    document.getElementById("fresh").textContent = `Azadpur data to ${fmtDate(S.board.azadpur_daily_to || S.board.history_to)} · official wholesale ${fmtDate(S.board.doca_date)} · built ${fmtDate(S.board.built)}`;
     window.addEventListener("hashchange", render);
     render();
   })();

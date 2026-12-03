@@ -151,3 +151,4 @@ svg text { font-family: var(--f-mono); }
   .sec-h h2 { font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.asof { font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 8px; }
