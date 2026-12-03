@@ -99,6 +99,25 @@
     </svg>`;
   }
 
+  // where the produce is coming from: observed split if we have one, else the estimated calendar
+  function originsBlock(b, compact) {
+    const L = b.live;
+    let rows, tag;
+    if (L && L.in_by_origin && Object.keys(L.in_by_origin).length) {
+      const tot = Object.values(L.in_by_origin).reduce((s, v) => s + v, 0) || 1;
+      rows = Object.entries(L.in_by_origin).sort((a, b2) => b2[1] - a[1]).map(([s, q]) => ({ state: s, areas: "", share: Math.round(q / tot * 100), t: q / 10, km: null }));
+      tag = `<span class="est" style="color:var(--text)">OBSERVED ${fmtDate(L.date)}</span>`;
+    } else {
+      rows = b.origins_now.map((o) => ({ state: o.state, areas: o.areas, share: o.share, t: o.est_tonnes_per_day, km: o.km }));
+      tag = `<span class="est">EST · ${MON[NOW_M].toUpperCase()}</span>`;
+    }
+    if (!rows.length) return `<p class="note">No supply expected this month (off season).</p>`;
+    return `<div class="from">${tag}${rows.map((r) => `<div class="flow">
+        <span>${esc(r.state)}${r.km != null ? `<span class="loc">${inr(r.km)} km</span>` : r.state === "Imported" ? '<span class="loc">import</span>' : ""}</span>
+        <div><div class="bx" style="width:${r.share}%"></div>${!compact && r.areas ? `<span class="loc">${esc(r.areas)}</span>` : ""}</div>
+        <span class="r num">${r.share}%${r.t != null ? `<span class="loc">${inr(r.t)} t/d</span>` : ""}</span></div>`).join("")}</div>`;
+  }
+
   function matrixCell(v, max) { const a = v ? Math.min(.85, .08 + v / max * .75) : 0; return `background:${v ? `rgba(248,241,228,${a.toFixed(2)})` : "transparent"};color:${a > .45 ? "#0a0b09" : "#f8f1e4"}`; }
 
   // ================= BOARD =================
@@ -130,11 +149,14 @@
           <span class="note">Largest expected change in Azadpur supply over the next month.</span></div>
         <div class="term">
           <div class="pane">
-            <h3>Watchlist</h3><p class="sub">${MON[NOW_M]} norms · ₹/kg wholesale · t/day <span class="est">EST</span></p>
+            <h3>Watchlist</h3><p class="sub">Select a row to see where it comes from and its order ladder. ${MON[NOW_M]} norms · ₹/kg · t/day <span class="est">EST</span></p>
             <div class="tw ${lockRow ? "" : ""}"><table><thead><tr><th>Sym</th><th class="r">Level</th><th class="r">Band</th><th class="r">Inflow</th><th class="r">Next</th><th>State</th></tr></thead><tbody>${watch}</tbody></table></div>
           </div>
           <div class="pane" id="ladderpane">
-            <h3>${esc(SYM(sel.name))} · order ladder</h3><p class="sub">Supply depth at price · level ₹${inr(kg(sel.price_level.azadpur_now_rs_qtl), 1)} <span class="est">EST</span> · <a href="#${sel.slug}">open book</a></p>
+            <div class="selhead"><h3>${esc(SYM(sel.name))}</h3><a class="go" href="#${sel.slug}">Open ${esc(SYM(sel.name))} book</a></div>
+            <h4 class="mini">Coming from</h4>
+            ${originsBlock(sel, true)}
+            <h4 class="mini" style="margin-top:18px">Order ladder</h4><p class="sub">Supply depth at price · level ₹${inr(kg(sel.price_level.azadpur_now_rs_qtl), 1)} <span class="est">EST</span></p>
             ${ladder(sel, false)}
             ${depthChart(sel)}
           </div>
@@ -154,7 +176,12 @@
         <p class="lbl">Reading the book</p><h2>Supply is the order flow of a mandi</h2>
         <p style="margin-top:10px">A mandi has no order book, but it has the next best thing: arrivals. Trucks arriving are supply hitting the market; the price at which past arrivals cleared marks where supply sits. Level is today's estimated wholesale price; band is the typical range for the month; depth shows where volume has cleared; the tape shows which corridors are feeding Azadpur now.</p>
       </section>`;
-    app.querySelectorAll("tr.pick").forEach((tr) => tr.addEventListener("click", () => { S.sel = tr.dataset.s; viewBoard(); }));
+    app.querySelectorAll("tr.pick").forEach((tr) => {
+      tr.tabIndex = 0;
+      const pick = () => { S.sel = tr.dataset.s; viewBoard().then(() => { if (window.innerWidth < 1180) { const p = document.getElementById("ladderpane"); if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); } }); };
+      tr.addEventListener("click", pick);
+      tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    });
   }
 
   // ================= DETAIL =================
@@ -176,6 +203,9 @@
         <div class="fig"><div class="lbl">+10% arrivals</div><div class="v num" style="font-size:24px">${imp}</div><div class="d">price response (monthly)</div></div>
         <div class="fig"><div class="lbl">Retail markup</div><div class="v num">${b.retail_markup ? b.retail_markup + "×" : "—"}</div><div class="d">Delhi retail ÷ wholesale</div></div>
       </div>
+      <section class="sec" id="from"><div class="sec-h"><h2>Coming from</h2><span class="note">Where ${esc(b.name.toLowerCase())} reaching Azadpur in ${MON[NOW_M]} originates, by state, with distance and tonnes per day.</span></div>
+        <div style="max-width:900px">${originsBlock(b, false)}</div>
+        <p class="note" style="margin-top:8px"><a href="#corridors" data-jump="corridors">See every month ↓</a></p></section>
       <section class="sec term" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
         <div class="pane"><h3>Order ladder</h3><div class="lockline"><span class="cap">LOCK · LEVEL ₹${inr(kg(pl.azadpur_now_rs_qtl), 1)}/KG · EST</span><span class="note">national to ${pl.national_to ? mName(pl.national_to) : "—"} × Azadpur premium ${pl.azadpur_premium ?? "—"}</span></div>
           ${ladder(b, true)}</div>
@@ -186,15 +216,14 @@
       </section>
       <section class="sec"><div class="sec-h"><h2>Tape history</h2><span class="note">Monthly arrivals (bars) and wholesale price (line) at Azadpur, ${b.history_from ? mName(b.history_from) : ""}–${b.history_to ? mName(b.history_to) : ""}. Nominal rupees.</span></div>
         <div class="chart" style="height:auto">${historyChart(b)}</div></section>
-      <section class="sec"><div class="sec-h"><h2>Corridors</h2><span class="note">Estimated origin share of Azadpur arrivals, % by month.</span></div>
+      <section class="sec" id="corridors"><div class="sec-h"><h2>Corridors by month</h2><span class="note">Estimated origin share of Azadpur arrivals, % by month.</span></div>
         <div class="tw"><table><thead><tr><th>Origin</th>${MON.map((m, i) => `<th class="r" style="${i === NOW_M ? "color:var(--text);text-decoration:underline" : ""}">${m}</th>`).join("")}</tr></thead>
         <tbody>${states.map((s) => `<tr><td>${esc(s)}</td>${MON.map((m) => { const v = b.origin_matrix[m][s] || 0; return `<td class="r num" style="${matrixCell(v, 100)}">${v || ""}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>
-        <div class="tw" style="margin-top:16px"><table><thead><tr><th>Now from</th><th>Areas</th><th class="r">Share</th><th class="r">t/d</th><th class="r">km</th></tr></thead>
-        <tbody>${b.origins_now.map((o) => `<tr><td>${esc(o.state)}</td><td class="st-mute">${esc(o.areas)}</td><td class="r num">${o.share}%</td><td class="r num">${o.est_tonnes_per_day ?? "—"}</td><td class="r num">${o.km != null ? inr(o.km) : "import"}</td></tr>`).join("")}</tbody></table></div></section>
+</section>
       <section class="sec"><div class="sec-h"><h2>Observed</h2><span class="note">${L ? "Prints for " + fmtDate(L.date) : "No observed prints for this session."}</span></div>
         ${L ? `<div class="figs"><div class="fig"><div class="lbl">In</div><div class="v num">${inr(L.in_qtl / 10, 1)} t</div><div class="d">${L.inflow_vs_normal ?? "—"}% of norm</div></div><div class="fig"><div class="lbl">Out</div><div class="v num">${inr(L.out_qtl / 10, 1)} t</div></div><div class="fig"><div class="lbl">Net</div><div class="v num">${inr(L.net_qtl / 10, 1)} t</div></div><div class="fig"><div class="lbl">Unsold</div><div class="v num">${L.closing_unsold_qtl != null ? inr(L.closing_unsold_qtl / 10, 1) + " t" : "—"}</div></div><div class="fig"><div class="lbl">Signal</div><div class="v" style="font-size:22px">${esc((L.signal || "—").toUpperCase())}</div></div></div>` : ""}
       </section>
-      <p class="note" style="margin-top:28px">Full commodity dossier: <a href="https://neta-gym.github.io/mandi-atlas/#${b.slug}" target="_blank" rel="noopener">Mandi Atlas · ${esc(b.name)}</a></p>`;
+      <p class="note" style="margin-top:28px"><a href="#board">Back to board</a> · Full commodity dossier: <a href="https://neta-gym.github.io/mandi-atlas/#${b.slug}" target="_blank" rel="noopener">Mandi Atlas · ${esc(b.name)}</a></p>`;
   }
 
   // ================= FLOWS =================
@@ -243,6 +272,7 @@
       else await viewBoard();
     } catch (e) { console.error(e); app.innerHTML = `<p class="st-fail">Could not load: ${esc(e.message)}</p>`; }
     window.scrollTo(0, 0);
+    app.querySelectorAll("[data-jump]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth" }); }));
     const row = S.board.rows.find((x) => x.slug === r);
     document.title = row ? `${SYM(row.name)} · Mandi Order Book` : "Mandi Order Book";
   }
